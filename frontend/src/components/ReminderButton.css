@@ -1,0 +1,237 @@
+/* ═══════════════════════════════════
+   ReminderButton Component Styles
+   ═══════════════════════════════════ */
+
+.reminder-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* ── Trigger button ── */
+.reminder-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem 0.55rem 0.85rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-light);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  white-space: nowrap;
+  position: relative;
+}
+
+.reminder-trigger:hover {
+  background: var(--secondary);
+  border-color: var(--accent);
+  color: var(--text-main);
+}
+
+/* Active state — reminder is set */
+.reminder-trigger.reminder-active {
+  background: rgba(176, 137, 104, 0.12);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.reminder-trigger.reminder-active:hover {
+  background: rgba(176, 137, 104, 0.2);
+}
+
+.reminder-bell-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.reminder-bell-icon.muted { color: var(--text-light); }
+
+.reminder-trigger-label {
+  flex: 1;
+  text-align: left;
+}
+
+.reminder-chevron {
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.reminder-chevron.open { transform: rotate(180deg); }
+
+/* Inline remove × */
+.reminder-remove-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(192, 138, 106, 0.12);
+  border: none;
+  border-radius: 4px;
+  width: 20px;
+  height: 20px;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 0;
+  margin-left: -0.1rem;
+  transition: background 0.18s ease;
+  flex-shrink: 0;
+}
+
+.reminder-remove-inline:hover { background: rgba(192, 138, 106, 0.25); }
+
+/* ── Dropdown panel ── */
+.reminder-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 210px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  z-index: 200;
+  overflow: hidden;
+}
+
+.reminder-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-light);
+  font-family: 'Inter', sans-serif;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  flex-wrap: wrap;
+}
+
+.reminder-current-tag {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 500;
+  background: var(--secondary);
+  color: var(--text-main);
+  border-radius: 100px;
+  padding: 0.1rem 0.5rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Auto-reminder info banner */
+.reminder-auto-notice {
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  color: #5a7a43;
+  background: rgba(163, 177, 138, 0.18);
+  border-bottom: 1px solid rgba(163, 177, 138, 0.3);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Options list */
+.reminder-options {
+  padding: 0.4rem;
+}
+
+.reminder-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-light);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.reminder-option:hover {
+  background: var(--secondary);
+  color: var(--text-main);
+}
+
+.reminder-option.selected {
+  background: rgba(176, 137, 104, 0.15);
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.reminder-check {
+  font-size: 0.9rem;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* Footer — remove button */
+.reminder-dropdown-footer {
+  border-top: 1px solid var(--border);
+  padding: 0.4rem;
+}
+
+.reminder-remove-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: var(--danger);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.reminder-remove-btn:hover { background: rgba(192, 138, 106, 0.15); }
+
+/* Mobile — open dropdown upward if near bottom */
+@media (max-width: 480px) {
+  .reminder-dropdown {
+    left: auto;
+    right: 0;
+  }
+}
+
+/* ── Test reminder row ── */
+.reminder-test-row {
+  border-top: 1px solid var(--border);
+  padding: 0.4rem;
+}
+
+.reminder-test-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  background: rgba(176, 137, 104, 0.07);
+  border: 1px dashed rgba(176, 137, 104, 0.3);
+  border-radius: 8px;
+  color: var(--accent);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.reminder-test-btn:hover {
+  background: rgba(176, 137, 104, 0.15);
+  border-color: var(--primary);
+  color: var(--primary);
+}
